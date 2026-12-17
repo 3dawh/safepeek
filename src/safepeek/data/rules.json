@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "ext-mismatch",
+      "kind": "extension",
+      "description": "file extension does not match detected file type",
+      "score": 2
+    },
+    {
+      "id": "entropy-high",
+      "kind": "entropy",
+      "description": "entropy above threshold (possibly compressed, encrypted, or packed)",
+      "threshold": 7.0,
+      "score": 2
+    },
+    {
+      "id": "ps-encoded",
+      "kind": "regex",
+      "description": "PowerShell encoded command (-enc)",
+      "pattern": "(?i)powershell.*-enc",
+      "score": 3
+    },
+    {
+      "id": "ps-bypass",
+      "kind": "regex",
+      "description": "PowerShell bypass technique",
+      "pattern": "(?i)iex|invoke-expression|frombase64string",
+      "score": 2
+    },
+    {
+      "id": "downloader",
+      "kind": "regex",
+      "description": "downloader command",
+      "pattern": "(?i)invoke-webrequest|curl|bitsadmin",
+      "score": 2
+    },
+    {
+      "id": "registry",
+      "kind": "regex",
+      "description": "registry persistence key",
+      "pattern": "(?i)HKCU|HKLM",
+      "score": 2
+    },
+    {
+      "id": "suspicious-api",
+      "kind": "regex",
+      "description": "suspicious API name",
+      "pattern": "(?i)createRemoteThread|virtualallocex|ntcreateThread",
+      "score": 2
+    }
+  ]
+}
